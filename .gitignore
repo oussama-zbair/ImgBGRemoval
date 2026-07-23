@@ -1,0 +1,19 @@
+# Environment
+.env
+venv/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Uploads (generated at runtime)
+static/uploads/*
+!static/uploads/.gitkeep
+
+# Model weights (downloaded at build time via Dockerfile)
+models/u2net.pth
+
+# IDE
+.vscode/
+.idea/
