@@ -13,7 +13,7 @@ def load_model(model_path: str, device: str) -> U2NET:
     global _model
     if _model is None:
         net = U2NET(3, 1)
-        net.load_state_dict(torch.load(model_path, map_location=device))
+        net.load_state_dict(torch.load(model_path, map_location=device, weights_only=True))
         net.eval()
         net.to(device)
         _model = net
