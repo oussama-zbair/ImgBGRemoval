@@ -1,4 +1,4 @@
-# ── CPU build (default) — works on Railway, Render, Fly.io, VPS ──────────────
+# ── CPU build (default): works on Railway, Render, Fly.io, VPS ──────────────
 # For GPU hosting, switch FROM line to: pytorch/pytorch:2.3.1-cuda12.1-cudnn8-runtime
 # and replace the pip install block with: pip install -r requirements.txt
 FROM python:3.12-slim

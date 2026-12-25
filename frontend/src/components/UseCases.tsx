@@ -12,38 +12,32 @@ const useCases = [
   {
     icon: ShoppingBag,
     title: "E-Commerce",
-    description: "Product photos with clean white backgrounds that boost conversion rates by up to 30%.",
-    stat: "+30% sales",
+    description: "Product photos on clean white or custom backgrounds, ready for your shop.",
   },
   {
     icon: Instagram,
     title: "Social Media",
     description: "Create stunning posts, stories, and profile pictures that stand out in any feed.",
-    stat: "2x engagement",
   },
   {
     icon: Presentation,
     title: "Presentations",
     description: "Professional slides with clean subject cutouts for impactful business presentations.",
-    stat: "Pro quality",
   },
   {
     icon: Palette,
     title: "Graphic Design",
     description: "Extract subjects for composites, collages, and creative artwork effortlessly.",
-    stat: "10x faster",
   },
   {
     icon: Store,
     title: "Marketplaces",
-    description: "Meet listing requirements on Amazon, eBay, and Etsy with compliant product photos.",
-    stat: "Auto-comply",
+    description: "Cutouts that make it easier to meet marketplace photo guidelines such as plain backgrounds.",
   },
   {
     icon: Globe,
     title: "Web Design",
     description: "Hero images, team photos, and assets with transparent backgrounds for any layout.",
-    stat: "Pixel perfect",
   },
 ];
 
@@ -74,7 +68,7 @@ export default function UseCases() {
             Built for <span className="text-primary">every workflow</span>
           </h2>
           <p className="mx-auto mt-3 max-w-lg text-muted-foreground">
-            Whether you're selling products or creating content — background removal fits right in.
+            Whether you're selling products or creating content, background removal fits right in.
           </p>
         </motion.div>
 
@@ -101,9 +95,6 @@ export default function UseCases() {
                     <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary/20">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <span className="rounded-full bg-success/10 px-2.5 py-0.5 text-xs font-semibold text-[hsl(var(--success))]">
-                      {uc.stat}
-                    </span>
                   </div>
                   <h3 className="mb-1.5 font-display text-lg font-semibold text-foreground">
                     {uc.title}

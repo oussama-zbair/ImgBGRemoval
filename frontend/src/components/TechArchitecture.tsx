@@ -3,76 +3,72 @@ import {
   Upload,
   Server,
   Brain,
-  Cpu,
   Layers,
   Download,
   ArrowRight,
   Zap,
-  Shield,
-  Cloud,
 } from "lucide-react";
 
 const pipelineSteps = [
   {
     icon: Upload,
     title: "Image Upload",
-    tech: "React + TLS 1.3",
-    description: "Your image is securely transmitted via encrypted connection to our cloud infrastructure.",
-    detail: "Client-side validation, compression & chunked upload",
+    tech: "React + Fetch API",
+    description: "The browser checks the file type (PNG, JPG, WebP) and size (max 10 MB), then sends the image to the API as multipart form data.",
+    detail: "The server validates type and size again",
     color: "190 90% 55%",
   },
   {
     icon: Server,
-    title: "FastAPI Gateway",
+    title: "FastAPI Backend",
     tech: "Python 3.12 + Uvicorn",
-    description: "High-performance async API receives and queues your request with sub-millisecond latency.",
-    detail: "Auto-scaling workers with load balancing",
+    description: "The API receives the upload, validates the parameters and runs the model. Requests are rate limited per IP address.",
+    detail: "Model loaded once at startup, 20 requests per minute per IP",
     color: "150 60% 50%",
   },
   {
     icon: Brain,
     title: "AI Segmentation",
-    tech: "PyTorch + U²-Net",
-    description: "State-of-the-art neural network identifies the subject with pixel-perfect precision.",
-    detail: "Trained on 10M+ images for edge accuracy",
+    tech: "PyTorch + U�-Net",
+    description: "The U�-Net network predicts a mask of the main subject on a 320 x 320 version of your image.",
+    detail: "Pretrained U�-Net weights, runs on CPU or CUDA",
     color: "280 70% 65%",
   },
   {
     icon: Layers,
     title: "Post-Processing",
     tech: "OpenCV + NumPy",
-    description: "Alpha matting and feathering refine edges for natural, artifact-free transparency.",
-    detail: "Adaptive threshold & anti-aliasing pipeline",
+    description: "The mask is resized to the original image, thresholded, and optionally feathered with a Gaussian blur to soften edges.",
+    detail: "Threshold and feather are adjustable in the UI",
     color: "40 90% 55%",
   },
   {
     icon: Download,
     title: "Result Delivery",
-    tech: "S3 + CloudFront CDN",
-    description: "Processed image is cached globally and delivered at lightning speed for download.",
-    detail: "Multiple format conversion (PNG, WebP, JPG)",
+    tech: "Local disk or S3 + CloudFront",
+    description: "The original and the result are stored, and the API returns their URLs for preview and download.",
+    detail: "Output as PNG, WebP or JPG",
     color: "0 70% 60%",
   },
 ];
 
 const techBadges = [
-  { label: "Python 3.12", icon: "🐍" },
-  { label: "FastAPI", icon: "⚡" },
-  { label: "PyTorch", icon: "🔥" },
-  { label: "AWS EC2", icon: "☁️" },
-  { label: "CUDA GPU", icon: "🎮" },
-  { label: "OpenCV", icon: "👁️" },
-  { label: "NumPy", icon: "🔢" },
-  { label: "Docker", icon: "🐳" },
+  { label: "React 18", icon: "??" },
+  { label: "TypeScript", icon: "??" },
+  { label: "Tailwind CSS", icon: "??" },
+  { label: "Python 3.12", icon: "??" },
+  { label: "FastAPI", icon: "?" },
+  { label: "PyTorch", icon: "??" },
+  { label: "OpenCV", icon: "???" },
+  { label: "Docker", icon: "??" },
 ];
 
 const infraStats = [
-  { icon: Zap, label: "Avg. Processing", value: "< 3s" },
-  { icon: Cpu, label: "GPU Accelerated", value: "NVIDIA T4" },
-  { icon: Shield, label: "Encryption", value: "AES-256" },
-  { icon: Cloud, label: "Infrastructure", value: "AWS EC2" },
+  { icon: Brain, label: "Model", value: "U�-Net" },
+  { icon: Layers, label: "Model Input", value: "320 x 320" },
+  { icon: Upload, label: "Max Upload", value: "10 MB" },
+  { icon: Zap, label: "Rate Limit", value: "20 / min" },
 ];
-
 const container = {
   hidden: {},
   show: { transition: { staggerChildren: 0.12 } },
@@ -108,11 +104,10 @@ export default function TechArchitecture() {
             Under the Hood
           </span>
           <h2 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
-            Powered by <span className="text-primary glow-text">cutting-edge AI</span>
+            How it <span className="text-primary glow-text">works</span>
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground sm:text-lg">
-            Our backend runs on AWS EC2 with GPU-accelerated PyTorch models served through a
-            high-performance FastAPI gateway — engineered for speed, accuracy, and scale.
+            A FastAPI backend runs a PyTorch U�-Net model on CPU or GPU. Storage is local disk by default, with optional S3 and CloudFront. The backend ships with a Dockerfile.
           </p>
         </motion.div>
 

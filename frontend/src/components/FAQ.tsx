@@ -13,11 +13,11 @@ const faqs = [
   },
   {
     q: "How accurate is the background removal?",
-    a: "Our AI achieves over 99% accuracy on most images. You can fine-tune results using the threshold and feather controls for challenging edges like hair or translucent objects.",
+    a: "It uses the U²-Net model, which works best on photos with a clear main subject. Hair, fur, glass and low-contrast edges can be harder. Use the threshold and feather controls to fine-tune those cases.",
   },
   {
     q: "Are my images stored on your servers?",
-    a: "Your images are processed securely and temporarily cached for your session. They are not stored permanently or shared with third parties.",
+    a: "Yes. The original and the result are saved on the server's storage (local disk or S3) so they can be displayed and downloaded. They are not deleted automatically and are not shared with third parties.",
   },
   {
     q: "Can I adjust the result after processing?",

@@ -55,7 +55,7 @@ export default function FormatSupport() {
             Multiple <span className="text-primary">output formats</span>
           </h2>
           <p className="mx-auto mt-3 max-w-lg text-muted-foreground">
-            Download in the format that fits your workflow — from transparent PNGs to compressed WebPs.
+            Download in the format that fits your workflow, from transparent PNGs to compressed WebPs.
           </p>
         </motion.div>
 

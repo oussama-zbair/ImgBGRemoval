@@ -79,7 +79,7 @@ async def remove_bg(
     bgColor: str = Form("#ffffff"),
 ):
     feather_int = int(feather) if feather.isdigit() else 0
-    # Validate file type — also accept octet-stream (some browsers send this)
+    # Validate file type: also accept octet-stream (some browsers send this)
     allowed_types = ("image/png", "image/jpeg", "image/webp", "image/jpg", "application/octet-stream")
     if file.content_type not in allowed_types:
         raise HTTPException(status_code=422, detail=f"Unsupported file type: {file.content_type}")
