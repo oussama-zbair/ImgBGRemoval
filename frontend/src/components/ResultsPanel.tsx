@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/select";
 import { OUTPUT_FORMATS, BACKGROUND_PRESETS } from "@/lib/constants";
 import { sanitizeFilename, isValidHexColor } from "@/lib/validators";
+import { downloadFile } from "@/lib/download";
 import { useState } from "react";
 import type { ProcessingParams } from "@/lib/types";
 
@@ -39,6 +40,7 @@ export default function ResultsPanel({
   isProcessing,
 }: ResultsPanelProps) {
   const [copied, setCopied] = useState(false);
+  const [downloading, setDownloading] = useState(false);
 
   const handleCopy = async () => {
     await navigator.clipboard.writeText(downloadUrl);
@@ -46,11 +48,13 @@ export default function ResultsPanel({
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleDownload = () => {
-    const a = document.createElement("a");
-    a.href = downloadUrl;
-    a.download = `${sanitizeFilename(params.filename)}.${params.outputFormat}`;
-    a.click();
+  const handleDownload = async () => {
+    setDownloading(true);
+    try {
+      await downloadFile(downloadUrl, `${sanitizeFilename(params.filename)}.${params.outputFormat}`);
+    } finally {
+      setDownloading(false);
+    }
   };
 
   return (
@@ -168,7 +172,7 @@ export default function ResultsPanel({
 
       {/* Actions */}
       <div className="flex gap-2 pt-1">
-        <Button onClick={handleDownload} className="flex-1 gap-2" disabled={isProcessing}>
+        <Button onClick={handleDownload} className="flex-1 gap-2" disabled={isProcessing || downloading}>
           <Download className="h-4 w-4" />
           Download
         </Button>
