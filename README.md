@@ -24,7 +24,12 @@ flowchart LR
 
 1. The browser validates the file type and size, then posts the image with the threshold, feather and output format.
 2. The API validates the upload again, then runs the model once on a 320x320 version of the image.
-3. The predicted mask is resized to the original resolution, thresholded, optionally feathered with a Gaussian blur, and used as the alpha channel.
+3. The predicted mask is refined into a soft alpha channel:
+   - It is normalized and resized to the original resolution.
+   - A guided filter snaps it to the real edges of the photo.
+   - The threshold is applied as a soft ramp, so edges stay anti-aliased.
+   - Optional feathering is a Gaussian blur on the alpha.
+   - Edge colors are replaced by nearby solid subject colors, which removes background halos on fur and hair.
 4. The original and the result are stored. The API returns their URLs.
 
 ## Project structure
@@ -143,10 +148,10 @@ Measured on an Intel i7-13620H (CPU only, PyTorch 2.3.1, 10 threads), model infe
 | Image size | Inference time |
 |------------|----------------|
 | 640x480 | about 0.4 s |
-| 1920x1080 | about 0.4 s |
-| 4000x3000 | about 0.6 s |
+| 1920x1080 | about 0.6 s |
+| 4000x3000 | about 1.6 s |
 
-The model always runs on a 320x320 input, so cost grows slowly with image size. Resizing the mask and encoding the result add the remaining time.
+This includes the edge refinement and color cleanup. The model always runs on a 320x320 input, so the model itself costs the same for every image size. The rest scales with the number of pixels. Encoding and storage come on top. Timings vary if other programs are using the CPU.
 
 ## Design notes
 
@@ -157,7 +162,7 @@ The model always runs on a 320x320 input, so cost grows slowly with image size. 
 
 ## Limitations
 
-- U²-Net is a general salient object model. Fine hair, fur, glass and low-contrast edges can come out rough. The mask is binary plus optional feathering, with no alpha matting.
+- U²-Net predicts its mask at 320x320, so thin structures and low-contrast areas (glass, hair against a similar background) can come out rough even after edge refinement. The refinement improves edges but does not add detail the model did not find. A dedicated matting model would do better on hair.
 - Rate limiting is in memory and per process. Run one worker (as the Dockerfile does) or move the limiter to a shared store such as Redis.
 - Inference runs inside the request. Under heavy load a job queue would be the next step.
 - The history panel stores result URLs in the browser. After files expire, old entries stop loading.
@@ -165,6 +170,10 @@ The model always runs on a 320x320 input, so cost grows slowly with image size. 
 ## License
 
 MIT, see [LICENSE](LICENSE). The U²-Net network code in `backend/models/u2net.py` comes from the U-2-Net project and remains under its Apache 2.0 license. The pretrained weights are downloaded separately and are not part of this repository.
+
+## Author
+
+Built by [Oussama Zbair](https://github.com/oussama-zbair). Source code: [github.com/oussama-zbair/ImgBGRemoval](https://github.com/oussama-zbair/ImgBGRemoval).
 
 ## Credits
 

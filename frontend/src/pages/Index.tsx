@@ -18,6 +18,8 @@ import TechArchitecture from "@/components/TechArchitecture";
 import FAQ from "@/components/FAQ";
 import CTASection from "@/components/CTASection";
 import { removeBackground, createNetworkError } from "@/lib/apiClient";
+import { AUTHOR_NAME, AUTHOR_URL, REPO_URL } from "@/lib/constants";
+import { SiGithub } from "react-icons/si";
 import { sanitizeFilename } from "@/lib/validators";
 import { getHistory, addToHistory, clearHistory } from "@/lib/history";
 import type { ProcessingParams, ApiResponse, ProcessingStage, AppError, HistoryItem } from "@/lib/types";
@@ -346,7 +348,30 @@ export default function Index() {
 
       {/* Footer */}
       <footer className="pb-8 text-center text-xs text-muted-foreground">
-        Built with precision · ImgBGRemoval
+        <p>
+          Built by{" "}
+          <a
+            href={AUTHOR_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-foreground hover:text-primary transition-colors"
+          >
+            {AUTHOR_NAME}
+          </a>
+          {" · "}
+          <a
+            href={REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 hover:text-primary transition-colors"
+          >
+            <SiGithub className="h-3.5 w-3.5" aria-hidden="true" />
+            View source on GitHub
+          </a>
+        </p>
+        <p className="mt-1">
+          Powered by the U²-Net model (Qin et al., Apache 2.0)
+        </p>
       </footer>
     </div>
   );

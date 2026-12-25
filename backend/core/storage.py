@@ -1,4 +1,4 @@
-"""
+﻿"""
 Storage backend: supports two modes:
   - local: saves files to disk, serves via /static (dev / no-AWS buyers)
   - s3:    uploads to S3, returns CloudFront or S3 URLs (production)
@@ -38,7 +38,7 @@ def _image_to_bytes(image: Image.Image, fmt: str, bg_color: str = "#ffffff") -> 
         image.save(buf, format="PNG", optimize=True)
         mime = "image/png"
     elif fmt == "webp":
-        image.save(buf, format="WEBP", quality=90)
+        image.save(buf, format="WEBP", quality=95)
         mime = "image/webp"
     else:  # jpg
         rgb = Image.new("RGB", image.size, bg_color)
@@ -46,7 +46,7 @@ def _image_to_bytes(image: Image.Image, fmt: str, bg_color: str = "#ffffff") -> 
             rgb.paste(image, mask=image.split()[3])
         else:
             rgb.paste(image)
-        rgb.save(buf, format="JPEG", quality=92)
+        rgb.save(buf, format="JPEG", quality=95)
         mime = "image/jpeg"
     return buf.getvalue(), mime
 

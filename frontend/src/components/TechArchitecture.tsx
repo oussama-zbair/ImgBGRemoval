@@ -1,4 +1,17 @@
 import { motion } from "framer-motion";
+import type { IconType } from "react-icons";
+import {
+  SiDocker,
+  SiFastapi,
+  SiNumpy,
+  SiOpencv,
+  SiPython,
+  SiPytorch,
+  SiReact,
+  SiTailwindcss,
+  SiTypescript,
+  SiVite,
+} from "react-icons/si";
 import {
   Upload,
   Server,
@@ -29,9 +42,9 @@ const pipelineSteps = [
   {
     icon: Brain,
     title: "AI Segmentation",
-    tech: "PyTorch + U²-Net",
-    description: "The U²-Net network predicts a mask of the main subject on a 320 x 320 version of your image.",
-    detail: "Pretrained U²-Net weights, runs on CPU or CUDA",
+    tech: "PyTorch + UÂ²-Net",
+    description: "The UÂ²-Net network predicts a mask of the main subject on a 320 x 320 version of your image.",
+    detail: "Pretrained UÂ²-Net weights, runs on CPU or CUDA",
     color: "280 70% 65%",
   },
   {
@@ -52,19 +65,21 @@ const pipelineSteps = [
   },
 ];
 
-const techBadges = [
-  { label: "React 18", icon: "??" },
-  { label: "TypeScript", icon: "??" },
-  { label: "Tailwind CSS", icon: "??" },
-  { label: "Python 3.12", icon: "??" },
-  { label: "FastAPI", icon: "?" },
-  { label: "PyTorch", icon: "??" },
-  { label: "OpenCV", icon: "???" },
-  { label: "Docker", icon: "??" },
+const techBadges: { label: string; Icon: IconType; color: string }[] = [
+  { label: "React 18", Icon: SiReact, color: "#61DAFB" },
+  { label: "TypeScript", Icon: SiTypescript, color: "#3178C6" },
+  { label: "Vite", Icon: SiVite, color: "#646CFF" },
+  { label: "Tailwind CSS", Icon: SiTailwindcss, color: "#06B6D4" },
+  { label: "Python 3.12", Icon: SiPython, color: "#3776AB" },
+  { label: "FastAPI", Icon: SiFastapi, color: "#009688" },
+  { label: "PyTorch", Icon: SiPytorch, color: "#EE4C2C" },
+  { label: "OpenCV", Icon: SiOpencv, color: "#5C3EE8" },
+  { label: "NumPy", Icon: SiNumpy, color: "#4DABCF" },
+  { label: "Docker", Icon: SiDocker, color: "#2496ED" },
 ];
 
 const infraStats = [
-  { icon: Brain, label: "Model", value: "U²-Net" },
+  { icon: Brain, label: "Model", value: "UÂ²-Net" },
   { icon: Layers, label: "Model Input", value: "320 x 320" },
   { icon: Upload, label: "Max Upload", value: "10 MB" },
   { icon: Zap, label: "Rate Limit", value: "20 / min" },
@@ -107,7 +122,7 @@ export default function TechArchitecture() {
             How it <span className="text-primary glow-text">works</span>
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground sm:text-lg">
-            A FastAPI backend runs a PyTorch U²-Net model on CPU or GPU. Storage is local disk by default, with optional S3 and CloudFront. The backend ships with a Dockerfile.
+            A FastAPI backend runs a PyTorch UÂ²-Net model on CPU or GPU. Storage is local disk by default, with optional S3 and CloudFront. The backend ships with a Dockerfile.
           </p>
         </motion.div>
 
@@ -124,7 +139,7 @@ export default function TechArchitecture() {
               key={b.label}
               className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-primary/5"
             >
-              <span>{b.icon}</span>
+              <b.Icon className="h-4 w-4" style={{ color: b.color }} aria-hidden="true" />
               {b.label}
             </span>
           ))}

@@ -19,3 +19,7 @@ export const BACKGROUND_PRESETS = [
 
 export const HISTORY_STORAGE_KEY = "removebg_history";
 export const MAX_HISTORY_ITEMS = 20;
+
+export const AUTHOR_NAME = "Oussama Zbair";
+export const AUTHOR_URL = "https://github.com/oussama-zbair";
+export const REPO_URL = "https://github.com/oussama-zbair/ImgBGRemoval";
