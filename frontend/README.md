@@ -1,88 +1,18 @@
-# ImgBGRemoval — AI Background Removal
+# Frontend
 
-A modern, production-ready React frontend for AI-powered background removal. Upload any image and get a clean, transparent result in seconds.
-
-## Features
-
-- Drag & drop image upload (PNG, JPG, WebP — up to 10MB)
-- Real-time before/after comparison slider
-- Fine-tune controls: threshold, feather, output format
-- Custom background preview (checkerboard, color, custom)
-- Session history panel
-- Fully responsive, mobile-friendly UI
-- Built with React 18, TypeScript, Tailwind CSS, shadcn/ui
-
-## Tech Stack
-
-- React 18 + TypeScript
-- Vite
-- Tailwind CSS + shadcn/ui
-- Framer Motion
-- React Router v6
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18+
-- npm or bun
-
-### Installation
+React 18 + TypeScript + Vite + Tailwind CSS + shadcn/ui single page app for ImgBGRemoval. Setup, configuration and the API contract are in the [root README](../README.md).
 
 ```bash
 npm install
+cp .env.example .env     # set VITE_API_BASE_URL (default http://localhost:8000)
+npm run dev              # http://localhost:5173
 ```
 
-### Configuration
+| Script | Description |
+|--------|-------------|
+| `npm run dev` | Dev server on port 5173 |
+| `npm run build` | Production build in `dist/` |
+| `npm test` | Unit tests (Vitest) |
+| `npm run lint` | ESLint |
 
-Copy `.env.example` to `.env` and set your backend API URL:
-
-```bash
-cp .env.example .env
-```
-
-```env
-VITE_API_BASE_URL=https://your-api-domain.com
-```
-
-### Development
-
-```bash
-npm run dev
-```
-
-### Production Build
-
-```bash
-npm run build
-```
-
-Output is in the `dist/` folder — deploy to any static host (Vercel, Netlify, S3, etc.).
-
-## Backend API
-
-This frontend expects a backend endpoint at `POST /api/remove-bg` that accepts `multipart/form-data` with:
-
-| Field | Type | Description |
-|-------|------|-------------|
-| `file` | File | The image to process |
-| `threshold` | number | Segmentation threshold (0–1) |
-| `feather` | number | Edge feathering amount |
-| `outputFormat` | string | `png`, `webp`, or `jpg` |
-| `filename` | string | Output filename |
-| `bgColor` | string | Background color (JPG only) |
-
-Expected JSON response:
-
-```json
-{
-  "resultUrl": "https://...",
-  "originalUrl": "https://...",
-  "filename": "result.png",
-  "processingTime": 1.23
-}
-```
-
-## License
-
-Extended License — for use in a single end product (including commercial SaaS).
+The backend only accepts requests from origins listed in its `ALLOWED_ORIGINS`, so add your deployed frontend URL there.

@@ -68,7 +68,7 @@ export default function CategoryShowcase() {
             Any subject, <span className="text-primary">flawless results</span>
           </h2>
           <p className="mx-auto mt-3 max-w-lg text-muted-foreground">
-            From portraits to products — see the AI handle every category with stunning precision.
+            From portraits to products, see the AI handle every category with stunning precision.
           </p>
         </motion.div>
 

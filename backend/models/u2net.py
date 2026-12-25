@@ -1,5 +1,5 @@
-# U²-Net architecture — original implementation
-# Source: https://github.com/xuebinqin/U-2-Net
+# U2-Net architecture, original implementation
+# Source: https://github.com/xuebinqin/U-2-Net (Apache License 2.0, Copyright Xuebin Qin)
 import torch
 import torch.nn as nn
 import torch.nn.functional as F

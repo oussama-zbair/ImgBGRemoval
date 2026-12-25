@@ -4,13 +4,13 @@ import { Zap, Shield, Palette, Layers, SlidersHorizontal, Clock } from "lucide-r
 const features = [
   {
     icon: Zap,
-    title: "Lightning Fast",
-    description: "Get results in under 5 seconds. No waiting, no queues.",
+    title: "Fast Results",
+    description: "Most images are processed in a few seconds, depending on image size and server hardware.",
   },
   {
     icon: Shield,
-    title: "Privacy First",
-    description: "Your images are processed securely and never stored permanently.",
+    title: "No Third Parties",
+    description: "Images are processed by the app's own model. They are never sent to an external AI service.",
   },
   {
     icon: Palette,

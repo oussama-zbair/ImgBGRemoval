@@ -15,8 +15,6 @@ import UseCases from "@/components/UseCases";
 
 import FormatSupport from "@/components/FormatSupport";
 import TechArchitecture from "@/components/TechArchitecture";
-import StatsSection from "@/components/StatsSection";
-import Testimonials from "@/components/Testimonials";
 import FAQ from "@/components/FAQ";
 import CTASection from "@/components/CTASection";
 import { removeBackground, createNetworkError } from "@/lib/apiClient";
@@ -193,7 +191,7 @@ export default function Index() {
               className="mb-6 flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-1.5 text-xs font-medium text-muted-foreground"
             >
               <Sparkles className="h-3.5 w-3.5 text-primary" />
-              AI-Powered Background Removal — ImgBGRemoval
+              AI-Powered Background Removal: ImgBGRemoval
             </motion.div>
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
@@ -338,11 +336,9 @@ export default function Index() {
           <CategoryShowcase />
           <HowItWorks />
           <UseCases />
-          <StatsSection />
           <FeaturesGrid />
           <FormatSupport />
           <TechArchitecture />
-          <Testimonials />
           <FAQ />
           <CTASection onScrollToUpload={() => uploadRef.current?.scrollIntoView({ behavior: "smooth" })} />
         </>
