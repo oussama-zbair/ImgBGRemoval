@@ -17,7 +17,7 @@ const faqs = [
   },
   {
     q: "Are my images stored on your servers?",
-    a: "Yes. The original and the result are saved on the server's storage (local disk or S3) so they can be displayed and downloaded. They are not deleted automatically and are not shared with third parties.",
+    a: "Yes, temporarily. The original and the result are saved on the server so they can be displayed and downloaded. In the default setup they are deleted automatically after 24 hours, and they are never sent to a third party.",
   },
   {
     q: "Can I adjust the result after processing?",

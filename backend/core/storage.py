@@ -1,5 +1,5 @@
 """
-Storage backend — supports two modes:
+Storage backend: supports two modes:
   - local: saves files to disk, serves via /static (dev / no-AWS buyers)
   - s3:    uploads to S3, returns CloudFront or S3 URLs (production)
 
@@ -7,6 +7,7 @@ Controlled by env var STORAGE_BACKEND=local|s3
 """
 import io
 import os
+import time
 import uuid
 from enum import Enum
 
@@ -70,6 +71,27 @@ def _save_local(data: bytes, filename: str) -> str:
     with open(path, "wb") as f:
         f.write(data)
     return f"{PUBLIC_BASE_URL}/static/uploads/{filename}"
+
+
+def cleanup_local(ttl_seconds: float, now: float | None = None) -> int:
+    """Delete local uploads older than ttl_seconds. Returns the number of files removed.
+
+    Only used in local storage mode. For S3, configure a bucket lifecycle rule instead.
+    """
+    if ttl_seconds <= 0 or not os.path.isdir(LOCAL_STATIC_DIR):
+        return 0
+    cutoff = (time.time() if now is None else now) - ttl_seconds
+    removed = 0
+    for entry in os.scandir(LOCAL_STATIC_DIR):
+        if not entry.is_file() or entry.name.startswith("."):
+            continue
+        try:
+            if entry.stat().st_mtime < cutoff:
+                os.remove(entry.path)
+                removed += 1
+        except OSError:
+            continue
+    return removed
 
 
 def store_images(
