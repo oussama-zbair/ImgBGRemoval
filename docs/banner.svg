@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="t d">
+  <title id="t">ImgBGRemoval</title>
+  <desc id="d">AI background removal with FastAPI, PyTorch and React</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="0.55" stop-color="#111b2e"/>
+      <stop offset="1" stop-color="#1b1346"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#58a6ff"/>
+      <stop offset="1" stop-color="#a371f7"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#58a6ff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#58a6ff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="check" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="28" height="28" fill="#2a303a"/>
+      <rect width="14" height="14" fill="#394150"/>
+      <rect x="14" y="14" width="14" height="14" fill="#394150"/>
+    </pattern>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#312e81"/>
+      <stop offset="0.6" stop-color="#c026d3"/>
+      <stop offset="1" stop-color="#fb923c"/>
+    </linearGradient>
+    <linearGradient id="peak" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#6d28d9"/>
+    </linearGradient>
+    <linearGradient id="peak2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b2a8f"/>
+      <stop offset="1" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <clipPath id="photo"><rect x="840" y="40" width="300" height="240" rx="20"/></clipPath>
+    <clipPath id="before"><rect x="840" y="40" width="150" height="240"/></clipPath>    <clipPath id="card"><rect width="1200" height="320" rx="20"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#card)">
+    <rect width="1200" height="320" fill="url(#bg)"/>
+    <circle cx="990" cy="150" r="230" fill="url(#glow)"/>
+
+    <!-- before / after photo card -->
+    <rect x="840" y="40" width="300" height="240" rx="20" fill="#000" opacity="0.35" transform="translate(0 10)"/>
+    <g clip-path="url(#photo)">
+      <rect x="840" y="40" width="300" height="240" fill="url(#check)"/>
+      <g clip-path="url(#before)">
+        <rect x="840" y="40" width="300" height="240" fill="url(#sky)"/>
+        <circle cx="920" cy="108" r="26" fill="#fde68a"/>
+        <circle cx="920" cy="108" r="40" fill="#fde68a" opacity="0.25"/>
+      </g>
+      <path d="M840 280 L840 200 L900 150 L950 205 L1010 130 L1070 200 L1140 150 L1140 280 Z" fill="url(#peak2)"/>
+      <path d="M840 280 L840 225 L920 140 L970 195 L1030 105 L1095 195 L1140 165 L1140 280 Z" fill="url(#peak)"/>
+      <path d="M1030 105 L1008 140 L1022 134 L1032 148 L1042 134 L1056 142 Z" fill="#ffffff" opacity="0.9"/>
+      <path d="M840 280 L840 225 L920 140 L970 195 L1030 105 L1095 195 L1140 165 L1140 280 Z" fill="none" stroke="url(#accent)" stroke-width="2.5" stroke-dasharray="7 6" opacity="0.0"/>
+      <line x1="990" y1="40" x2="990" y2="280" stroke="#ffffff" stroke-width="2.5" opacity="0.9"/>
+    </g>
+    <rect x="840" y="40" width="300" height="240" rx="20" fill="none" stroke="url(#accent)" stroke-width="2.5"/>
+    <circle cx="990" cy="160" r="17" fill="#0d1117" stroke="#ffffff" stroke-width="2.5"/>
+    <path d="M984 160 l5 -5 v10 z M996 160 l-5 -5 v10 z" fill="#ffffff"/>
+    <!-- labels -->
+    <g font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">
+      <rect x="856" y="56" width="58" height="22" rx="11" fill="#0d1117" opacity="0.7"/>
+      <text x="885" y="72" text-anchor="middle">BEFORE</text>
+      <rect x="1050" y="56" width="74" height="22" rx="11" fill="#0d1117" opacity="0.7"/>
+      <text x="1087" y="72" text-anchor="middle">AFTER</text>
+    </g>
+    <!-- sparkles -->
+    <path d="M1160 70 l5 14 l14 5 l-14 5 l-5 14 l-5 -14 l-14 -5 l14 -5 z" fill="#a371f7"/>
+    <path d="M806 250 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 l9 -3 z" fill="#58a6ff"/>
+    <!-- text -->
+    <text x="64" y="130" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="68" font-weight="800" fill="#ffffff">ImgBG<tspan fill="url(#accent)">Removal</tspan></text>
+    <text x="66" y="178" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="25" fill="#c9d1d9">Remove image backgrounds in your browser.</text>
+    <text x="66" y="212" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="19" fill="#8b949e">U²-Net  ·  PyTorch  ·  FastAPI  ·  React + TypeScript</text>
+
+    <rect x="66" y="244" width="150" height="4" rx="2" fill="url(#accent)"/>
+  </g>
+  <rect x="1" y="1" width="1198" height="318" rx="19" fill="none" stroke="#30363d" stroke-width="2"/>
+</svg>
