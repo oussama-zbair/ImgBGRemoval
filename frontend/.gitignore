@@ -38,3 +38,5 @@ backend/**/__pycache__/
 backend/**/*.pyc
 backend/static/uploads/
 backend/models/u2net.pth
+
+*.tsbuildinfo
