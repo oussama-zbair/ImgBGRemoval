@@ -162,6 +162,10 @@ The model always runs on a 320x320 input, so cost grows slowly with image size. 
 - Inference runs inside the request. Under heavy load a job queue would be the next step.
 - The history panel stores result URLs in the browser. After files expire, old entries stop loading.
 
+## License
+
+MIT, see [LICENSE](LICENSE). The U²-Net network code in `backend/models/u2net.py` comes from the U-2-Net project and remains under its Apache 2.0 license. The pretrained weights are downloaded separately and are not part of this repository.
+
 ## Credits
 
 - U²-Net: Xuebin Qin et al., "U²-Net: Going Deeper with Nested U-Structure for Salient Object Detection", Pattern Recognition 2020. Network code and pretrained weights come from [xuebinqin/U-2-Net](https://github.com/xuebinqin/U-2-Net) (Apache 2.0).
